@@ -31,7 +31,7 @@ export function useConfig() {
     eventDates: fmtRange(startAt, event?.endAt ?? pub?.endAt),
     venue: content.venue || 'Venue shared before arrival',
     countdown: { days: cd.days, hours: cd.hours, minutes: cd.minutes },
-    firstName: studentName.split(' ')[0],
+    firstName: (studentName ?? '').split(' ')[0],
     initials: initialsOf(studentName),
   }
 }

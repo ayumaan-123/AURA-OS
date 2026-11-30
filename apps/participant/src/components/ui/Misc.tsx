@@ -43,8 +43,8 @@ export function Pagination({ page, pages, onChange, total, perPage }: { page: nu
 const avatarColors = ['from-indigo-400 to-violet-400', 'from-sky-400 to-blue-500', 'from-teal-400 to-emerald-500', 'from-pink-400 to-rose-400', 'from-amber-400 to-orange-400', 'from-violet-400 to-fuchsia-400']
 export function Avatar({ name, size = 36, className, src }: { name: string; size?: number; className?: string; src?: string }) {
   if (src) return <img src={src} alt="" style={{ width: size, height: size }} className={cn('shrink-0 rounded-full object-cover', className)} />
-  const initials = name.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()
-  const c = avatarColors[name.split('').reduce((a, ch) => a + ch.charCodeAt(0), 0) % avatarColors.length]
+  const initials = (name ?? '?').split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()
+  const c = avatarColors[(name ?? '?').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0) % avatarColors.length]
   return (
     <div style={{ width: size, height: size, fontSize: size * 0.38 }} className={cn('grid shrink-0 place-items-center rounded-full bg-gradient-to-br font-bold text-white', c, className)}>
       {initials}
